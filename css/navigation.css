@@ -21,20 +21,47 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 24px; /* keeps the name and the links apart when space is tight */
 }
 
+/* same size as the nav links (.nav-menu a) */
 .logo {
-    font-size: 1.8em;
+    font-size: 1.1em;
     font-weight: 700;
     color: var(--secondary-accent);
     text-decoration: none;
     letter-spacing: 1px;
+    white-space: nowrap;
 }
 
 .nav-menu {
     display: flex;
     list-style: none;
     gap: 40px;
+}
+
+.nav-menu li {
+    white-space: nowrap;
+}
+
+/* narrow desktops, before the hamburger menu takes over at 768px:
+   tighter gaps so all six links fit */
+@media (min-width: 769px) and (max-width: 1000px) {
+    .nav-menu {
+        gap: 16px;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 900px) {
+    .nav-menu {
+        gap: 12px;
+    }
+
+    /* .nav-container makes this beat the base .nav-menu a rule further down */
+    .nav-container .nav-menu a,
+    .logo {
+        font-size: 0.9em;
+    }
 }
 
 .nav-menu a {

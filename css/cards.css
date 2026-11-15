@@ -53,7 +53,8 @@
 
 /* == Portfolio Cards == */
 .project {
-    background: var(--primary-dark)
+    background: var(--primary-dark);
+    border-radius: 0;
 }
 
 .project h3 {
@@ -67,18 +68,6 @@
 .project p {
     color: var(--secondary-accent);
     margin-bottom: 15px;
-}
-
-
-.tag {
-    display: inline-flex; /*for keeping div width the same as text and easily flowing horizontally*/
-    background-color: var(--primary-accent);
-    color: var(--primary-dark);
-    border-radius: 20px;
-    font-weight: 700;
-    font-size: 1em;
-    padding: 0px 15px 0px 15px;
-    margin: 10px 10px 10px 0px;
 }
 
 
