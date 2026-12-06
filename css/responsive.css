@@ -36,16 +36,6 @@
 
     .hero {
         height: 100vh;
-        padding: 0 10px;
-    }
-
-    .hero-content {
-        padding: 0 10px;
-    }
-
-    .cta-buttons {
-        flex-direction: column;
-        align-items: center;
     }
 
     .cta-btn {
@@ -97,10 +87,6 @@
 
 /* Large screens optimization */
 @media (min-width: 1400px) {
-    .hero-content {
-        max-width: 1000px;
-    }
-    
     .section-container {
         max-width: 1400px;
     }

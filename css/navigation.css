@@ -8,6 +8,18 @@
     transition: all 0.3s ease;
 }
 
+/* Content column border: two faint lines down the edges of the nav's
+   1400px column, on every page. Fixed so they run the full scroll, and one
+   layer under the navbar so the solid (scrolled) bar covers them. */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0 var(--column-inset); /* styles.css */
+    border-inline: var(--column-rule);
+    pointer-events: none;
+    z-index: 999;
+}
+
 .navbar.scrolled {
     background: var(--primary-dark);
     box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);

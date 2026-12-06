@@ -5,12 +5,28 @@
     --primary-accent: rgb(126, 197, 11);
     --secondary-accent: rgb(251, 242, 228);
 
+    /* the faint lines: content column edges (navigation.css), hero photo */
+    --column-rule: 1px solid color-mix(in srgb, var(--secondary-accent) 10%, transparent);
+    /* where those lines sit: the nav's 1400px column, never closer to the
+       screen edge than the gutter. The % resolves against the full-width
+       element that uses it (the viewport, or the hero). */
+    --column-gutter: 20px; /* half of .nav-container's side padding */
+    --column-inset: max(var(--column-gutter), calc(50% - 700px));
+
     /* original palette 
     --primary-dark: #151515;
     --secondary-dark: #2a2a2a;
     --primary-accent: #7ec50b;
     --secondary-accent: #ECDFCC;
     */
+}
+
+@media (max-width: 768px) {
+    :root { --column-gutter: 10px; }
+}
+
+@media (max-width: 480px) {
+    :root { --column-gutter: 7px; }
 }
 
 * {
@@ -58,11 +74,15 @@ body {
     50% { transform: translateY(-20px) rotate(1deg); }
 }
 
+/* Full width, inset to the column lines, so the intro text starts on the
+   left line and the photo ends on the right one; the icons below stay
+   centred. */
 .hero-content {
+    position: relative;
     text-align: center;
     z-index: 2;
-    max-width: 800px;
-    padding: 0 20px;
+    width: 100%;
+    padding-inline: var(--column-inset);
 }
 
 /* === Not In Use ===
@@ -76,12 +96,19 @@ body {
 }
 */
 
+/* Sits just above the band's top line, its left edge on the left column
+   line. .hero-content's top is the photo's top, and it spans the full
+   width, so the % inside --column-inset matches the border's. */
 p.subtitle {
+    position: absolute;
+    bottom: 100%;
+    left: var(--column-inset);
+    margin-bottom: 12px;
+    white-space: nowrap;
+    line-height: 1.2;
     font-size: clamp(1.2rem, 3vw, 2rem);
     color: var(--secondary-accent);
     text-shadow: 0 0 30px rgba(255, 255, 255, 0);
-    margin-top: 50px;
-    margin-bottom: 15px;
     font-weight: 500;
     animation: slideInUp 1s ease-out 0.2s both;
 }
@@ -107,17 +134,54 @@ p.subtitle {
     }
 }
 
+/* The bordered band: intro text on the left, photo on the right under the
+   title. Its top line is the one the title sits on. */
+.hero-band {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px 40px;
+}
+
+/* Lines along the top and bottom of the band, across the whole page width.
+   Under the photo (z-index -1). */
+.hero-band::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    border-block: var(--column-rule);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.hero-intro {
+    flex: 1 1 300px;
+    max-width: 640px;
+    padding-top: 20px;
+    text-align: left;
+    font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+    line-height: 1.6;
+    animation: slideInUp 1s ease-out 0.3s both;
+}
+
 .profile {
+    display: block;
+    flex: none;
+    margin-left: auto;
     height: 250px;
     width: 250px;
-    border-radius: 50%;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
 }
 
 .cta-buttons {
     display: flex;
     gap: 20px;
-    justify-content: center;
+    justify-content: flex-end;
     flex-wrap: wrap;
     animation: slideInUp 1s ease-out 0.6s both;
 }
@@ -142,15 +206,14 @@ p.subtitle {
     transform: translateY(-5px);
 }
 
-/* Socials Flight */
+/* Socials Flight: a row of touching squares as wide as .profile, hung
+   from the band's bottom line under the photo. */
 .wrapper {
-  display: inline-flex;
+  display: flex;
   list-style: none;
-  height: 120px;
-  width: 100%;
-  padding-top: 40px;
+  width: 250px; /* .profile width */
   font-family: "Poppins", sans-serif;
-  justify-content: center;
+  box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
 }
 
 .wrapper .icon {
@@ -158,22 +221,34 @@ p.subtitle {
   --icon-transition: 0.2s ease;
   position: relative;
   background: var(--secondary-accent);
-  border-radius: 50%;
-  margin: 10px;
-  width: 50px;
-  height: 50px;
+  width: 100%;
+  aspect-ratio: 1;
   font-size: 18px;
   display: flex;
   justify-content: center;
   align-items: center;
   flex-direction: column;
-  box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
   cursor: pointer;
   transition: background var(--icon-transition);
 }
 
+/* One size for every glyph, scaled to the square (overrides the inline
+   width/height). GitHub's path leaves margin inside its viewBox, so it gets
+   a little more. */
 .wrapper .icon svg {
+  width: 44%;
+  height: 44%;
   transition: fill var(--icon-transition);
+}
+
+/* Dividers between the squares (inset shadow, so the squares stay 50px). */
+.wrapper a + a .icon {
+  box-shadow: inset 1px 0 0 rgba(0, 0, 0, 0.2);
+}
+
+.wrapper .github svg {
+  width: 54%;
+  height: 54%;
 }
 
 .wrapper .linkedin:hover {
@@ -200,9 +275,10 @@ p.subtitle {
     fill: #fff;
 }
 
-.wrapper a{
-    margin-top: 8px;
-    padding: 0px;
+/* five equal squares, 50px each */
+.wrapper a {
+    flex: 1 1 0;
+    display: block;
 }
 
 
@@ -262,26 +338,14 @@ p.subtitle {
 }
 
 
-/* Custom content dividers */
-.custom-shape-divider-top-1754328460 {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    overflow: hidden;
-    line-height: 0;
-}
-
-.custom-shape-divider-top-1754328460 svg {
+/* Custom content dividers
+   The Projects colour hangs into the next section as a triangle: it starts
+   on the left column line, its point sits on the right column line, and it
+   closes at the far right edge of the page. --column-inset is the same value
+   that places the fixed column lines (navigation.css), so it tracks them at
+   every width. */
+#credentials {
     position: relative;
-    display: block;
-    width: calc(100% + 1.3px);
-    height: 33px;
-    transform: rotateY(180deg);
-}
-
-.custom-shape-divider-top-1754328460 .shape-fill {
-    fill: var(--primary-dark);
 }
 
 .custom-shape-divider-top-1754328546 {
@@ -289,17 +353,12 @@ p.subtitle {
     top: 0;
     left: 0;
     width: 100%;
-    overflow: hidden;
-    line-height: 0;
-}
-
-.custom-shape-divider-top-1754328546 svg {
-    position: relative;
-    display: block;
-    width: calc(100% + 1.3px);
     height: 33px;
-}
-
-.custom-shape-divider-top-1754328546 .shape-fill {
-    fill: var(--primary-dark);
+    background: var(--primary-dark);
+    clip-path: polygon(
+        var(--column-inset) 0,
+        calc(100% - var(--column-inset)) 100%,
+        100% 0
+    );
+    pointer-events: none;
 }

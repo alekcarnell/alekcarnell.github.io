@@ -116,3 +116,10 @@
 .thm h4{
     color: var(--primary-accent);
 }
+/*tcm*/
+.tcm {
+    border-left: 8px solid #B64782;
+}
+.tcm h4{
+    color: #B64782;
+}
