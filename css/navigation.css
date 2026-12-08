@@ -20,8 +20,11 @@ body::before {
     z-index: 999;
 }
 
+/* frosted glass, the same as the Achievements section
+   (.content-section:nth-child(even) in styles.css) */
 .navbar.scrolled {
-    background: var(--primary-dark);
+    background-color: color-mix(in srgb, var(--secondary-dark) 50%, transparent);
+    backdrop-filter: blur(25px);
     box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
 }
 

@@ -1,32 +1,31 @@
 :root {
     /* Colors */
-    --primary-dark: rgb(21, 21, 21);
-    --secondary-dark: rgb(34, 34, 34);
-    --primary-accent: rgb(126, 197, 11);
-    --secondary-accent: rgb(251, 242, 228);
+    --primary-dark: rgb(22, 16, 11);
+    --secondary-dark: rgb(36, 36, 36);
+    --primary-accent: rgb(218, 167, 83);
+    --secondary-accent: rgb(238, 223, 213); /* text: dark ink that reads on the photo */
+    --card-bg: rgb(54, 44, 33);
+    --paper: #EFE4CC; /* warm tan, the cert cards' paper (images/certs) */
 
-    /* the faint lines: content column edges (navigation.css), hero photo */
-    --column-rule: 1px solid color-mix(in srgb, var(--secondary-accent) 10%, transparent);
+    /* the column lines: content column edges (navigation.css), hero photo */
+    --column-rule: 1px solid color-mix(in srgb, var(--secondary-accent) 60%, transparent);
     /* where those lines sit: the nav's 1400px column, never closer to the
        screen edge than the gutter. The % resolves against the full-width
        element that uses it (the viewport, or the hero). */
     --column-gutter: 20px; /* half of .nav-container's side padding */
     --column-inset: max(var(--column-gutter), calc(50% - 700px));
-
-    /* original palette 
-    --primary-dark: #151515;
-    --secondary-dark: #2a2a2a;
-    --primary-accent: #7ec50b;
-    --secondary-accent: #ECDFCC;
-    */
+    /* where content starts: .nav-container's side padding (responsive.css)
+       inside its 1400px column, so hero text lines up with the logo */
+    --content-pad: 40px;
+    --content-inset: calc(max(0px, 50% - 700px) + var(--content-pad));
 }
 
 @media (max-width: 768px) {
-    :root { --column-gutter: 10px; }
+    :root { --column-gutter: 10px; --content-pad: 20px; }
 }
 
 @media (max-width: 480px) {
-    :root { --column-gutter: 7px; }
+    :root { --column-gutter: 7px; --content-pad: 15px; }
 }
 
 * {
@@ -39,17 +38,41 @@ body {
     font-family: 'Consolas', 'Monaco', 'Lucida Console', monospace;
     line-height: 1.6;
     color: var(--secondary-accent);
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-attachment: fixed;
     background-color: black;
     overflow-x: hidden;
+}
+
+/* The page photo (index.html: <body class="photo-page">). A fixed layer rather than
+   background-attachment: fixed, which iOS ignores and Android rescales when
+   the URL bar hides on scroll, so the photo jumped past the hero. Sized to
+   the large viewport (lvh) so the URL bar showing or hiding never resizes it. */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100lvh;
+    background: none center / cover no-repeat;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.photo-page::after {
+    background-image: url("../images/background/clay-banks-1920.jpg");
+}
+
+@media (max-width: 600px) {
+    .photo-page::after {
+        background-image: url("../images/background/clay-banks-800.jpg");
+    }
 }
 
 /* ===== FULL-SCREEN HERO SECTION ===== */
 .hero {
     height: 100vh;
+    height: 100svh; /* stays put while the mobile URL bar hides */
     width: 100%;
     display: flex;
     align-items: center;
@@ -74,15 +97,16 @@ body {
     50% { transform: translateY(-20px) rotate(1deg); }
 }
 
-/* Full width, inset to the column lines, so the intro text starts on the
-   left line and the photo ends on the right one; the icons below stay
+/* Full width; the intro text starts where the logo does and the photo
+   ends on the right column line; the icons below stay
    centred. */
 .hero-content {
     position: relative;
     text-align: center;
     z-index: 2;
     width: 100%;
-    padding-inline: var(--column-inset);
+    padding-left: var(--content-inset);
+    padding-right: var(--column-inset);
 }
 
 /* === Not In Use ===
@@ -96,13 +120,13 @@ body {
 }
 */
 
-/* Sits just above the band's top line, its left edge on the left column
-   line. .hero-content's top is the photo's top, and it spans the full
+/* Sits just above the band's top line, its left edge in line with the
+   logo. .hero-content's top is the photo's top, and it spans the full
    width, so the % inside --column-inset matches the border's. */
 p.subtitle {
     position: absolute;
     bottom: 100%;
-    left: var(--column-inset);
+    left: var(--content-inset);
     margin-bottom: 12px;
     white-space: nowrap;
     line-height: 1.2;
@@ -146,15 +170,17 @@ p.subtitle {
 }
 
 /* Lines along the top and bottom of the band, across the whole page width.
-   Under the photo (z-index -1). */
+   Under the photo (z-index -1). The band sits off centre (more padding on
+   the left than the right), so rather than centring a 100vw line on it,
+   run the line well past both screen edges and let .hero's overflow:
+   hidden cut it off at the edges. */
 .hero-band::before {
     content: '';
     position: absolute;
     top: 0;
     bottom: 0;
-    left: 50%;
-    width: 100vw;
-    transform: translateX(-50%);
+    left: -100vw;
+    right: -100vw;
     border-block: var(--column-rule);
     pointer-events: none;
     z-index: -1;
@@ -174,8 +200,15 @@ p.subtitle {
     display: block;
     flex: none;
     margin-left: auto;
-    height: 250px;
+    /* starts just under the band's top line so the line shows above it;
+       still ends on the band's bottom line */
+    margin-top: 1px;
+    height: 249px;
     width: 250px;
+    object-fit: cover;
+    /* tinted to go with the background photo (the #photo-tone filter in
+       index.html) */
+    filter: url(#photo-tone);
 }
 
 .cta-buttons {
@@ -220,7 +253,7 @@ p.subtitle {
   /* One timing for the button background and the icon colour, so they change together. */
   --icon-transition: 0.2s ease;
   position: relative;
-  background: var(--secondary-accent);
+  background: var(--paper);
   width: 100%;
   aspect-ratio: 1;
   font-size: 18px;
@@ -296,15 +329,26 @@ p.subtitle {
     backdrop-filter: blur(25px);
 }
 
+/* Projects: a full screen tall, over the background photo */
+#Projects {
+    min-height: 100vh;
+    min-height: 100svh;
+    background: none;
+    backdrop-filter: none;
+}
+
+/* the nav's 1400px column and side padding, so section content starts
+   where the logo does at every width */
 .section-container {
-    max-width: 1200px;
+    max-width: 1400px;
     width: 100%;
     padding: 0 40px;
 }
 
+/* left-aligned, on the same edge as the section's content */
 .section-title {
     font-size: clamp(2rem, 5vw, 3.5rem);
-    text-align: center;
+    text-align: left;
     color: var(--secondary-accent);
     margin-bottom: 60px;
     font-weight: 300;
@@ -338,27 +382,25 @@ p.subtitle {
 }
 
 
-/* Custom content dividers
-   The Projects colour hangs into the next section as a triangle: it starts
-   on the left column line, its point sits on the right column line, and it
-   closes at the far right edge of the page. --column-inset is the same value
-   that places the fixed column lines (navigation.css), so it tracks them at
-   every width. */
+/* Achievements: a full screen tall, straight over the background photo,
+   no frosted glass */
 #credentials {
-    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    background: none;
+    backdrop-filter: none;
+    /* content centred top to bottom, so it sits mid-screen when the nav
+       link scrolls the section to the top */
+    flex-direction: column;
+    justify-content: center;
 }
 
-.custom-shape-divider-top-1754328546 {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 33px;
-    background: var(--primary-dark);
-    clip-path: polygon(
-        var(--column-inset) 0,
-        calc(100% - var(--column-inset)) 100%,
-        100% 0
-    );
-    pointer-events: none;
+#credentials .section-container {
+    margin-inline: auto; /* keeps the 1400px column centred side to side */
+}
+
+/* Currently: straight over the background photo too */
+#Currently {
+    background: none;
+    backdrop-filter: none;
 }

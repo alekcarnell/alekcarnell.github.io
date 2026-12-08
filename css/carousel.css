@@ -1,58 +1,130 @@
-/* ===== PROJECTS CAROUSEL =====
+/* ===== ACHIEVEMENTS CAROUSEL =====
    Two layouts from the same cards (see js/carousel.js):
    - phones / no JS: a scroll-snap track. The script writes --p to each item,
      its distance from the active slot, -1 (previous) .. 0 (active) .. 1
-     (next), and the scale, image parallax and text fade below come from it.
+     (next), and the scale and text fade below come from it.
    - wide screens ([data-mode="squeeze"]): an image strip the script draws,
      with the cards stacked underneath as the active project's text. */
 
 .carousel {
     --card-w: min(720px, 88%);
     --gap: 24px;
-    --bleed: 0px; /* how far the track runs past the section padding */
+    --bleed: 0px; /* how far the track runs past its edges */
+    --btn-w: 48px;
 }
 
-/* previous / next buttons (only shown once the script is running) */
-.carousel__controls {
+/* full width, so the % in --column-inset and --content-inset (styles.css)
+   resolve against the viewport, the same as the Projects grid */
+#credentials .section-container {
+    max-width: none;
+    padding-inline: 0;
+}
+
+/* the heading starts where the logo does */
+.carousel > .section-title {
+    margin: 0 0 30px;
+    padding-inline: var(--content-inset);
+}
+
+/* from one column line to the other, a rule across the top and bottom:
+   previous button, the cards, next button. On screens wide enough for the
+   buttons to fit in the gutter, they hang outside the lines instead (the
+   media query further down). */
+.carousel__stage {
+    position: relative;
+    margin-inline: var(--column-inset);
+    padding-inline: var(--btn-w);
+    border-block: var(--column-rule);
+}
+
+.carousel:not([data-ready]) .carousel__btn {
     display: none;
-    justify-content: flex-end;
-    gap: 8px;
-    margin-bottom: 20px;
 }
 
-.carousel[data-ready] .carousel__controls {
-    display: flex;
-}
-
+/* inside the lines: the outer edge is the page's column line
+   (navigation.css body::before) and the top and bottom are the stage's
+   rules, so the only border of its own is the inner one, against the cards */
 .carousel__btn {
-    display: inline-flex;
+    position: absolute;
+    /* painted over the cards, so their frosted glass doesn't blur the
+       button's hover fill into a glow along their edges */
+    z-index: 1;
+    top: 0;
+    bottom: 0;
+    display: flex;
     align-items: center;
     justify-content: center;
-    width: 48px;
-    height: 48px;
+    width: var(--btn-w);
     padding: 0;
     color: var(--secondary-accent);
-    background: transparent;
-    border: 1px solid color-mix(in srgb, var(--secondary-accent) 35%, transparent);
+    background-color: transparent;
+    border: 0;
     border-radius: 0;
     cursor: pointer;
-    transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+.carousel__btn[data-carousel-prev] {
+    left: 0;
+    border-right: var(--column-rule); /* the page's column lines (styles.css) */
+}
+
+.carousel__btn[data-carousel-next] {
+    right: 0;
+    border-left: var(--column-rule);
+}
+
+/* Outside the lines once the gutter (50% - 700px, styles.css) is wider than
+   the button, scrollbar allowed for. The full height of the stage including
+   its rules, which carry on across the button; the inner edge is the
+   column line. */
+@media (min-width: 1520px) {
+    .carousel__stage {
+        padding-inline: 0;
+    }
+
+    .carousel__btn {
+        top: -1px;
+        bottom: -1px;
+        border: var(--column-rule);
+    }
+
+    .carousel__btn[data-carousel-prev] {
+        left: auto;
+        right: 100%;
+        border-right: 0;
+    }
+
+    .carousel__btn[data-carousel-next] {
+        right: auto;
+        left: 100%;
+        border-left: 0;
+    }
+}
+
+.carousel__btn svg {
+    transition: opacity 0.2s ease;
+}
+
+/* filled with the text colour, the arrow in the dark */
 .carousel__btn:hover {
-    background: var(--secondary-dark);
-    border-color: var(--secondary-accent);
+    color: var(--secondary-dark);
+    background-color: var(--secondary-accent);
 }
 
 .carousel__btn:focus-visible {
     outline: 2px solid var(--primary-accent);
-    outline-offset: 2px;
+    outline-offset: -6px;
 }
 
+/* only the arrow fades, so the frame around the cards stays whole */
 .carousel__btn[aria-disabled="true"] {
-    opacity: 0.3;
     cursor: default;
     pointer-events: none;
+}
+
+.carousel__btn[aria-disabled="true"] svg {
+    opacity: 0.3;
 }
 
 /* the track */
@@ -110,36 +182,37 @@
 }
 
 .card.carousel-card:hover {
-    background-color: var(--secondary-dark);
     transform: translateY(-6px);
 }
 
+/* no solid card behind the cert: the frosted glass below shows the photo */
+.card.carousel-card,
+.card.carousel-card:hover {
+    background-color: transparent;
+}
+
+/* frosted glass, the same as the project squares (project-grid.css); the
+   certs (images/certs/*.svg) draw only their opaque top band, text and logos */
 .carousel-card__media {
     position: relative;
     overflow: hidden;
     aspect-ratio: 16 / 9;
-    background: var(--secondary-dark);
+    border-inline: var(--column-rule); /* the stage's rules are the top and bottom */
+    background-color: color-mix(in srgb, var(--secondary-dark) 50%, transparent);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
     pointer-events: none;
 }
 
-/* the image is wider than its frame so the parallax shift never shows an edge */
+/* the whole picture, no parallax crop: the cert cards are drawn edge to edge */
 .carousel-card__media img {
     position: absolute;
-    top: 0;
-    left: -40px;
-    width: calc(100% + 80px);
+    inset: 0;
+    width: 100%;
     height: 100%;
     object-fit: cover;
     user-select: none;
     -webkit-user-drag: none;
-    transform: translate3d(calc(var(--p, 0) * -30px), 0, 0);
-    transition: filter 0.4s ease;
-}
-
-/* every card but the active one in warm grey (only once the script has
-   marked the active card, so no-JS visitors see colour) */
-.carousel[data-ready] .carousel__item:not([data-active]) .carousel-card__media img {
-    filter: grayscale(1) sepia(0.25);
 }
 
 .carousel-card__body {
@@ -151,20 +224,32 @@
 }
 
 .carousel-card__body h3 {
-    margin-bottom: 12px;
+    margin-bottom: 16px;
 }
 
-.carousel-card__body p {
-    margin-bottom: 24px;
+/* with the script running the body holds only the hidden h3, so it takes
+   no room: the card is just its image */
+.carousel[data-ready] .carousel-card__body {
+    padding: 0;
+}
+
+/* with the script running the card is just its image (which shows the
+   title); the h3 stays for screen readers */
+.carousel[data-ready] .carousel-card__body h3 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 .carousel-card__footer {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
     gap: 12px;
-    margin-top: auto;
 }
 
 .carousel-card__link {
@@ -211,8 +296,8 @@
     position: relative;
     width: 100%;
     aspect-ratio: 1232 / 460;
-    overflow: hidden;
-    margin-bottom: 32px;
+    overflow: hidden; /* no clip-path here: it would cut the columns'
+                         backdrop blur off from the photo behind */
     user-select: none;
     -webkit-user-select: none;
 }
@@ -221,32 +306,53 @@
     display: none;
 }
 
-/* each column is a full-size picture, moved and clipped by the script */
+/* each column is a window onto a full-size picture, placed and sized by the
+   script; its box is only the visible column, so the frosted glass blurs
+   just what's behind it */
 .carousel__col {
     position: absolute;
     top: 0;
     left: 0;
+    width: 0; /* hidden until the script places it */
     height: 100%;
-    background: var(--secondary-dark);
-    clip-path: inset(0 50%); /* hidden until the script places it */
-    will-change: transform, clip-path;
+    overflow: hidden;
+    /* the same frosted glass as .carousel-card__media */
+    background-color: color-mix(in srgb, var(--secondary-dark) 50%, transparent);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    will-change: transform, width;
 }
 
+/* the column's border, over the picture. The columns are flush, so each
+   draws only its left edge: one line between neighbours. The column at the
+   strip's left edge drops its line ([data-edge], set by the script), since
+   the previous button's border or the column line is already there; the
+   stage's rules are the top and bottom. */
+.carousel__col::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-left: var(--column-rule);
+    pointer-events: none;
+}
+
+.carousel__col[data-edge]::after {
+    border-left-color: transparent;
+}
+
+/* the full picture (--image-w, set by the script), centred in the column */
 .carousel__col img {
+    position: absolute;
+    top: 0;
+    left: 50%;
     display: block;
-    width: 100%;
+    width: var(--image-w, 100%);
     max-width: none;
     height: 100%;
+    transform: translateX(-50%);
     object-fit: cover;
     pointer-events: none;
     -webkit-user-drag: none;
-    /* every column but the active one in warm grey */
-    filter: grayscale(1) sepia(0.25);
-    transition: filter 0.4s ease;
-}
-
-.carousel__col[data-active] img {
-    filter: none;
 }
 
 /* the cards become the text under the strip: all in one grid cell,
@@ -290,34 +396,11 @@
     display: none;
 }
 
+/* title, then the button under it on the left */
 .carousel[data-mode="squeeze"] .carousel-card__body {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 48px;
-    align-items: start;
-    align-content: start; /* the cell is as tall as the longest card; don't spread the rows */
+    align-items: flex-start;
     padding: 0;
     opacity: 1;
-}
-
-.carousel[data-mode="squeeze"] .carousel-card__body h3 {
-    grid-column: 1;
-    margin-bottom: 8px;
-}
-
-.carousel[data-mode="squeeze"] .carousel-card__body p {
-    grid-column: 1;
-    max-width: 70ch;
-    margin-bottom: 0;
-    color: color-mix(in srgb, var(--secondary-accent) 72%, transparent);
-}
-
-.carousel[data-mode="squeeze"] .carousel-card__footer {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    flex-wrap: nowrap;
-    gap: 16px;
-    margin-top: 0;
 }
 
 /* only the button is a link here, not the whole text block */
@@ -340,6 +423,12 @@
     outline-offset: 3px;
 }
 
+/* Projects heading sits closer to the grid than the other sections' headings */
+#Projects .section-title {
+    margin-bottom: 30px;
+}
+
+
 /* announced to screen readers when the slide changes */
 .carousel__status {
     position: absolute;
@@ -351,15 +440,7 @@
     white-space: nowrap;
 }
 
-/* Projects heading sits closer to the carousel than the other sections' headings */
-#Projects .section-title {
-    margin-bottom: 30px;
-}
-
 @media (max-width: 768px) {
-    .carousel {
-        --bleed: 20px;
-    }
 
     .carousel-card__body {
         padding: 24px 24px 26px;
@@ -368,18 +449,13 @@
 
 @media (max-width: 480px) {
     .carousel {
-        --bleed: 15px;
         --gap: 16px;
-    }
-
-    .carousel-card__media {
-        aspect-ratio: 16 / 10;
+        --btn-w: 40px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .carousel__inner,
-    .carousel-card__media img {
+    .carousel__inner {
         transform: none;
     }
 

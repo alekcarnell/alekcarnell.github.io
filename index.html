@@ -8,12 +8,28 @@
     <link rel="stylesheet" href="css/cards.css" type="text/css"/>
     <link rel="stylesheet" href="css/responsive.css" type="text/css"/>
     <link rel="stylesheet" href="css/carousel.css" type="text/css"/>
+    <link rel="stylesheet" href="css/project-grid.css" type="text/css"/>
+    <link rel="stylesheet" href="css/project-colours.css" type="text/css"/>
     <link rel="stylesheet" href="css/reading.css" type="text/css"/>
     <script src="js/carousel.js" defer></script>
+    <script src="js/project-grid.js" defer></script>
     
     <title>Alek Carnell</title>
 </head>
-<body>
+<body class="photo-page">
+    <!-- the profile photo's tone (.profile in styles.css): its blacks, mid
+         greys and whites become a cool, creamy sepia: a near-black, a greige and
+         --secondary-accent (the text colour), from styles.css -->
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+        <filter id="photo-tone" color-interpolation-filters="sRGB">
+            <feColorMatrix type="saturate" values="0"/>
+            <feComponentTransfer>
+                <feFuncR type="table" tableValues="0.094 0.627 0.933"/>
+                <feFuncG type="table" tableValues="0.086 0.604 0.875"/>
+                <feFuncB type="table" tableValues="0.075 0.553 0.835"/>
+            </feComponentTransfer>
+        </filter>
+    </svg>
     
     <!-- Full-Screen Navigation -->
     <nav class="navbar" id="navbar">
@@ -39,7 +55,7 @@
     <section class="hero" id="Home">
         <div class="hero-content">
             <div class="hero-band">
-                <p class="hero-intro">Internet addict obsessed with early 2000's online culture, memes, and music. I spent the last 10 years working in Financial Technology. Outside of IT, I enjoy health & fitness, philosophy, finance, and fantasy.</p>
+                <p class="hero-intro">Internet addict and ambassador of the early 2000's alternative. I spent the last 10 years working in Financial Technology. Outside of work, I enjoy health & fitness, philosophy, finance, and fantasy.</p>
                 <img class="profile" src="images/grayscale-250.jpg" alt="Alek Carnell"/>
             </div>
             <p class="subtitle">Computerphile & Eclectic</p>
@@ -92,185 +108,127 @@
                 </ul>
             </div>
         </div>
-        
-        <div class="scroll-indicator">
-            <div>↓</div>
-        </div>
     </section>
 
     <!-- Content Sections (Centered Width) -->
     <section class="content-section" id="Projects">
         <div class="section-container">
             <h2 class="section-title">Projects</h2>
-            <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Projects">
-                <div class="carousel__controls">
-                    <button type="button" class="carousel__btn" data-carousel-prev aria-label="Previous project"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></button>
-                    <button type="button" class="carousel__btn" data-carousel-next aria-label="Next project"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></button>
-                </div>
-                <ul class="carousel__scroller" data-carousel-scroller tabindex="0" aria-label="Project list">
-                    <li class="carousel__item" data-carousel-item role="group" aria-roledescription="slide" aria-label="1 of 7">
-                        <div class="carousel__inner">
-                            <article class="card project carousel-card">
-                                <div class="carousel-card__media">
-                                    <img src="images/aventurine-home.webp" width="1602" height="875" alt="" decoding="async" draggable="false">
-                                </div>
-                                <div class="carousel-card__body">
-                                    <h3>Aventurine</h3>
-                                    <p>Saas Startup for a visual financial modeling software that lets you build budgets and plans and project them into the future. Also includes a free and open-source companion app for managing finances.</p>
-                                    <div class="carousel-card__footer">
-                                        <a class="carousel-card__link" href="https://aventurine-app.com/" target="_blank" rel="noopener noreferrer">View website <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg></a>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
-                    </li>
-                    <li class="carousel__item" data-carousel-item role="group" aria-roledescription="slide" aria-label="3 of 7">
-                        <div class="carousel__inner">
-                            <article class="card project carousel-card">
-                                <div class="carousel-card__media">
-                                    <img src="images/project-3.jpg" width="1200" height="884" alt="" decoding="async" draggable="false">
-                                </div>
-                                <div class="carousel-card__body">
-                                    <h3>{CTF} Write-Up Journal</h3>
-                                    <p>Journal-style walkthroughs for various Cybersecurity challenges. Rather than just having solutions, these include the trials and errors that I faced, how I thought through problems, and everything I had to Google to capture each flag.</p>
-                                    <div class="carousel-card__footer">
-                                        <a class="carousel-card__link" href="https://github.com/alekcarnell/writeups/blob/main/Overthewire%20-%20Bandit%20CTF%20Writeup.md" target="_blank" rel="noopener noreferrer">Read journal <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg></a>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
-                    </li>
-                    <li class="carousel__item" data-carousel-item role="group" aria-roledescription="slide" aria-label="4 of 7">
-                        <div class="carousel__inner">
-                            <article class="card project carousel-card">
-                                <div class="carousel-card__media">
-                                    <img src="images/rainy-day.webp" width="2048" height="1536" alt="" decoding="async" draggable="false">
-                                </div>
-                                <div class="carousel-card__body">
-                                    <h3>Rainy Day Keycaps</h3>
-                                    <p>A set of keycaps that I designed to be used on standard mechanical keyboards. The set was manufactured by GMK and ran three successful Group Buys. I eventually turned the custom palette into an official theme for browsers and Obsidian.</p>
-                                    <div class="carousel-card__footer">
-                                        <a class="carousel-card__link" href="rainy-day.html">Read the story <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg></a>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
-                    </li>
-                    <li class="carousel__item" data-carousel-item role="group" aria-roledescription="slide" aria-label="5 of 7">
-                        <div class="carousel__inner">
-                            <article class="card project carousel-card">
-                                <div class="carousel-card__media">
-                                    <img src="images/tea-brochure.png" width="1920" height="1080" alt="" decoding="async" draggable="false">
-                                </div>
-                                <div class="carousel-card__body">
-                                    <h3>Tea Brochure</h3>
-                                    <p>I was selling whole-leaf tea at a market for a little while in Colorado, so I designed and printed a tri-fold brochure to hand out. It explains what tea is, how leaves are processed, where tea is grown, its health benefits, and how oxidation separates green, white, oolong, black and pu-erh teas.</p>
-                                    <div class="carousel-card__footer">
-                                        <a class="carousel-card__link" href="images/tea-brochure.png" target="_blank" rel="noopener noreferrer">View brochure <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg></a>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
-                    </li>
-                    <li class="carousel__item" data-carousel-item role="group" aria-roledescription="slide" aria-label="6 of 7">
-                        <div class="carousel__inner">
-                            <article class="card project carousel-card">
-                                <div class="carousel-card__media">
-                                    <img src="images/stonks.webp" width="1600" height="900" alt="" decoding="async" draggable="false">
-                                </div>
-                                <div class="carousel-card__body">
-                                    <h3>Stock Market Dashboard</h3>
-                                    <p>A market watcher and stock analysis tool built in Microsoft Excel. It pulls market data through the WiseSheets API and serves computed metrics. I built this tool by hand back when I was day-trading.</p>
-                                    <div class="carousel-card__footer">
-                                        <a class="carousel-card__link" href="https://github.com/alekcarnell/Excel-market-watcher-spreadsheet-tool" target="_blank" rel="noopener noreferrer">View project <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg></a>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
-                    </li>
-                    <li class="carousel__item" data-carousel-item role="group" aria-roledescription="slide" aria-label="7 of 7">
-                        <div class="carousel__inner">
-                            <article class="card project carousel-card">
-                                <div class="carousel-card__media">
-                                    <img src="images/lancaster.png" width="1920" height="1080" alt="" decoding="async" draggable="false">
-                                </div>
-                                <div class="carousel-card__body">
-                                    <h3>Lancaster Keycaps</h3>
-                                    <p>GMK Lancaster, a keycap set I designed for mechanical keyboards, inspired by the railroads and the city of Lancaster, PA. Sadly this set never ran. Not sure if or when I will try again.</p>
-                                    <div class="carousel-card__footer">
-                                        <a class="carousel-card__link" href="lancaster.html">Read the story <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg></a>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
-                    </li>
-                    <li class="carousel__item" data-carousel-item role="group" aria-roledescription="slide" aria-label="2 of 7">
-                        <div class="carousel__inner">
-                            <article class="card project carousel-card">
-                                <div class="carousel-card__media">
-                                    <img src="images/project-2.jpg" width="1200" height="800" alt="" decoding="async" draggable="false">
-                                </div>
-                                <div class="carousel-card__body">
-                                    <h3>Adversarial LLM testing for non-technical users</h3>
-                                    <p>Introductory guide for folks who are not technical with AI yet and want to learn about Jail-Breaking LLM's with Prompt-Injection.</p>
-                                    <div class="carousel-card__footer">
-                                        <a class="carousel-card__link" href="https://github.com/alekcarnell/AI-Documentation/blob/main/Adversarial%20LLM%20Testing/Introduction%20to%20LLM%20Jail-Breaking%20through%20Prompt-Injection.pdf" target="_blank" rel="noopener noreferrer">View project <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg></a>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
-                    </li>
-                </ul>
-                <p class="carousel__status" data-carousel-status aria-live="polite"></p>
+        </div>
+        <!-- one square per project; its hover colours come from
+             data-project (css/project-colours.css), and the image shown
+             across the other squares while it's hovered with data-image
+             (js/project-grid.js) -->
+        <div class="project-board">
+            <div class="project-canvas" aria-hidden="true"></div>
+            <div class="project-grid">
+                <a class="project-square" href="project.html?p=aventurine" data-image="images/aventurine-home.webp" data-project="aventurine">
+                    <p class="project-square__desc">Privacy-First Personal Finance Suite</p>
+                    <h3 class="project-square__name">Aventurine</h3>
+                </a>
+                <a class="project-square" href="project.html?p=ctf-writeups" data-image="images/project-3.jpg" data-project="ctf-writeups">
+                    <p class="project-square__desc">{CTF} Write-Up Journal</p>
+                    <h3 class="project-square__name">CTF Write-Ups</h3>
+                </a>
+                <a class="project-square" href="project.html?p=rainy-day" data-image="images/rainy-day.webp" data-project="rainy-day">
+                    <p class="project-square__desc">Brutalism and Mechanical Keyboards</p>
+                    <h3 class="project-square__name">GMK Rainy Day</h3>
+                </a>
+                <a class="project-square" href="project.html?p=tea-brochure" data-image="images/tea-brochure.png" data-project="tea-brochure">
+                    <p class="project-square__desc">The world of camellia sinensis.</p>
+                    <h3 class="project-square__name">Tea Brochure</h3>
+                </a>
+                <a class="project-square" href="project.html?p=stock-market-dashboard" data-image="images/stonks.webp" data-project="stock-market-dashboard">
+                    <p class="project-square__desc">A stock analyzer before the age of AI</p>
+                    <h3 class="project-square__name">Excel Stock Dashboard</h3>
+                </a>
+                <a class="project-square" href="project.html?p=lancaster" data-image="images/lancaster.png" data-project="lancaster">
+                    <p class="project-square__desc">Nostalgia and Mechanical Keyboards</p>
+                    <h3 class="project-square__name">Lancaster</h3>
+                </a>
+                <a class="project-square" href="project.html?p=llm-testing" data-image="images/project-2.jpg" data-project="llm-testing">
+                    <p class="project-square__desc">Adversarial LLM testing for non-technical users</p>
+                    <h3 class="project-square__name">LLM Testing Guide</h3>
+                </a>
+                <div class="project-square project-square--blank" aria-hidden="true"></div>
             </div>
-            
         </div>
     </section>
 
     <section class="content-section" id="credentials">
-        <div class="custom-shape-divider-top-1754328546" aria-hidden="true"></div>
         <div class="section-container">
-            <h2 class="section-title">Achievements</h2>
-            <div class="grid">
-                <div class="card cert tcm">
-                    <h3>Practical AI Pentest Associate</h3>
-                    <h4>TCM</h4>
-                    <p>
-                        Status: In progress </br>
-                    </p>
+            <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-labelledby="achievements-title">
+                <h2 class="section-title" id="achievements-title">Achievements</h2>
+                <!-- previous / next on either side, from the column lines to the cards -->
+                <div class="carousel__stage">
+                    <button type="button" class="carousel__btn" data-carousel-prev aria-label="Previous achievement"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></button>
+                    <div class="carousel__track">
+                        <ul class="carousel__scroller" data-carousel-scroller tabindex="0" aria-label="Achievement list">
+                            <li class="carousel__item" data-carousel-item role="group" aria-roledescription="slide" aria-label="1 of 5">
+                                <div class="carousel__inner">
+                                    <article class="card project carousel-card">
+                                        <div class="carousel-card__media">
+                                            <img src="images/certs/isc2-cc.svg" width="1600" height="900" alt="" decoding="async" draggable="false">
+                                        </div>
+                                        <div class="carousel-card__body">
+                                            <h3>Certified in Cybersecurity (CC)</h3>
+                                        </div>
+                                    </article>
+                                </div>
+                            </li>
+                            <li class="carousel__item" data-carousel-item role="group" aria-roledescription="slide" aria-label="2 of 5">
+                                <div class="carousel__inner">
+                                    <article class="card project carousel-card">
+                                        <div class="carousel-card__media">
+                                            <img src="images/certs/tcm-paipa.svg" width="1600" height="900" alt="" decoding="async" draggable="false">
+                                        </div>
+                                        <div class="carousel-card__body">
+                                            <h3>Practical AI Pentest Associate</h3>
+                                        </div>
+                                    </article>
+                                </div>
+                            </li>
+                            <li class="carousel__item" data-carousel-item role="group" aria-roledescription="slide" aria-label="3 of 5">
+                                <div class="carousel__inner">
+                                    <article class="card project carousel-card">
+                                        <div class="carousel-card__media">
+                                            <img src="images/certs/comptia-security-plus.svg" width="1600" height="900" alt="" decoding="async" draggable="false">
+                                        </div>
+                                        <div class="carousel-card__body">
+                                            <h3>Security+</h3>
+                                        </div>
+                                    </article>
+                                </div>
+                            </li>
+                            <li class="carousel__item" data-carousel-item role="group" aria-roledescription="slide" aria-label="4 of 5">
+                                <div class="carousel__inner">
+                                    <article class="card project carousel-card">
+                                        <div class="carousel-card__media">
+                                            <img src="images/certs/thm-cyber-security-101.svg" width="1600" height="900" alt="" decoding="async" draggable="false">
+                                        </div>
+                                        <div class="carousel-card__body">
+                                            <h3>Cyber Security 101</h3>
+                                        </div>
+                                    </article>
+                                </div>
+                            </li>
+                            <li class="carousel__item" data-carousel-item role="group" aria-roledescription="slide" aria-label="5 of 5">
+                                <div class="carousel__inner">
+                                    <article class="card project carousel-card">
+                                        <div class="carousel-card__media">
+                                            <img src="images/certs/thm-advent-of-cyber-2024.svg" width="1600" height="900" alt="" decoding="async" draggable="false">
+                                        </div>
+                                        <div class="carousel-card__body">
+                                            <h3>Advent Of Cyber 2024</h3>
+                                        </div>
+                                    </article>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <button type="button" class="carousel__btn" data-carousel-next aria-label="Next achievement"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></button>
                 </div>
-                <div class="card cert ISC2">
-                    <h3>Certified in Cybersecurity (CC)</h3>
-                    <h4>ISC2</h4>
-                    <p>
-                        ID: 2492376 </br>
-                        Issued: July 2025 </br>
-                    </p>
-                </div>
-                <div class="card cert comptia">
-                    <h3>Security+</h3>
-                    <h4>CompTIA</h4>
-                    <p>
-                        ID: COMP001022533104 </br>
-                        Issued: July 2024 </br>
-                    </p>
-                </div>
-                <div class="card cert thm">
-                    <h3>Cyber Security 101</h3>
-                    <h4>TryHackMe</h4>
-                    <p>
-                        ID: THM-JTIBAUSLI1 </br>
-                        Issued: March 2024 </br>
-                    </p>
-                </div>
-                <div class="card cert thm">
-                    <h3>Advent Of Cyber 2024</h3>
-                    <h4>TryHackMe</h4>
-                    <p>
-                        ID: THM-LKXKJGBKZF </br>
-                        Issued: December 2024 </br>
-                    </p>
-                </div>
+                <p class="carousel__status" data-carousel-status aria-live="polite"></p>
             </div>
         </div>
     </section>
@@ -314,35 +272,6 @@
 
 
     <script>
-        // Background Image Network Optimizer
-        function loadOptimalBackground() {
-            const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    
-            let imageQuality = 'high'; // default
-    
-            if (connection) {
-                const effectiveType = connection.effectiveType;
-                const saveData = connection.saveData;
-                
-                if (saveData || effectiveType === 'slow-2g' || effectiveType === '2g') {
-                    imageQuality = 'low';
-                } else if (effectiveType === '4g') {
-                    imageQuality = 'high';
-                }
-            }
-            
-            const images = {
-                low: 'images/clay-banks-400.jpg',
-                medium: 'images/clay-banks-800.jpg',
-                high: 'images/clay-banks-1920.jpg'
-            };
-            
-            document.body.style.backgroundImage = `url(${images[imageQuality]})`;
-        }
-
-        loadOptimalBackground();
-
-
         // "Currently" frames: use each cover as its own blurred backdrop
         document.querySelectorAll('.media__cover img').forEach(img => {
             // img.src is the absolute URL; a relative one would resolve against css/

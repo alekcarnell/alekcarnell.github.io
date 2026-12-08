@@ -36,6 +36,7 @@
 
     .hero {
         height: 100vh;
+        height: 100svh;
     }
 
     .cta-btn {
@@ -85,27 +86,3 @@
     }
 }
 
-/* Large screens optimization */
-@media (min-width: 1400px) {
-    .section-container {
-        max-width: 1400px;
-    }
-}
-
-/* Scroll indicator */
-.scroll-indicator {
-    position: absolute;
-    bottom: 30px;
-    left: 50%;
-    transform: translateX(-50%);
-    color: rgba(224, 230, 237, 0.6);
-    font-size: 3em;
-    text-align: center;
-    animation: bounce 2s infinite;
-}
-
-@keyframes bounce {
-    0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
-    40% { transform: translateX(-50%) translateY(-10px); }
-    60% { transform: translateX(-50%) translateY(-5px); }
-}

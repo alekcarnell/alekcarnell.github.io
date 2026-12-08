@@ -1,0 +1,18 @@
+/* ===== PROJECT COLOURS =====
+   Each project's two colours, in one place. The key is the project's
+   folder name in projects/ (the ?p= in its link).
+
+   - index.html: a card with data-project="<name>" shows them on hover
+     (project-grid.css).
+   - project.html: the left half uses them (project-page.css);
+     js/markdown-page.js puts data-project on <body>.
+
+   --project-bg is the background, --project-fg the text on it. */
+
+[data-project="aventurine"]             { --project-bg: #1f6f5c; --project-fg: #eafff6; }
+[data-project="ctf-writeups"]           { --project-bg: #0d0d0d; --project-fg: #39ff6a; }
+[data-project="rainy-day"]              { --project-bg: #5b6770; --project-fg: #f2f2ee; }
+[data-project="tea-brochure"]           { --project-bg: #c9d8a8; --project-fg: #2c3a1a; }
+[data-project="stock-market-dashboard"] { --project-bg: #ffffff; --project-fg: #1d6f42; }
+[data-project="lancaster"]              { --project-bg: #9e1b20; --project-fg: #e8b64c; }
+[data-project="llm-testing"]            { --project-bg: #2b2d6e; --project-fg: #ffd166; }

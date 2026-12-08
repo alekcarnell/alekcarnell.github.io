@@ -1,0 +1,173 @@
+/* ===== PROJECTS GRID =====
+   One square per project. The grid's outer edges are the fixed column lines
+   (navigation.css body::before), so it spans exactly --column-inset in from
+   each side; the lines between and under the squares use the same
+   --column-rule. Each square is frosted glass until hovered, then shows its
+   own colours, from css/project-colours.css by its data-project:
+
+     <a class="project-square" data-image="images/lancaster.png"
+        data-project="lancaster">
+
+   While one is hovered, the others turn clear and its data-image fills the
+   whole grid behind them, as one canvas (js/project-grid.js). */
+
+/* stack the heading and the grid */
+#Projects {
+    --square-pad: clamp(16px, 2.2vw, 32px); /* text inset inside each square */
+    flex-direction: column;
+}
+
+/* the heading lines up with the text in the squares: the column line, then
+   the squares' own padding */
+#Projects .section-container {
+    max-width: none;
+    padding-inline: calc(var(--column-inset) + var(--square-pad));
+}
+
+/* the grid and the canvas behind it; isolate keeps the canvas's
+   z-index: -1 above the page photo but under the squares and their lines */
+.project-board {
+    position: relative;
+    isolation: isolate;
+    margin-inline: var(--column-inset); /* % of the section = the viewport */
+}
+
+.project-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.project-canvas img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.project-canvas img.is-shown {
+    opacity: 1;
+}
+
+.project-grid {
+    --cols: 4;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), 1fr);
+    border-top: var(--column-rule);
+}
+
+.project-square {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 8px;
+    min-width: 0;
+    padding: var(--square-pad);
+    border-right: var(--column-rule);
+    border-bottom: var(--column-rule);
+    color: var(--secondary-accent);
+    text-decoration: none;
+    background-color: color-mix(in srgb, var(--secondary-dark) 50%, transparent);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    transition: background-color 0.25s ease, color 0.25s ease,
+                backdrop-filter 0.25s ease, -webkit-backdrop-filter 0.25s ease;
+}
+
+.project-square > * {
+    transition: opacity 0.25s ease;
+}
+
+/* the last square in each row: the column line is its right edge */
+.project-square:nth-child(4n) {
+    border-right: 0;
+}
+
+.project-square:hover,
+.project-square:focus-visible,
+.project-square.is-active {
+    background-color: var(--project-bg, var(--primary-accent));
+    color: var(--project-fg, var(--primary-dark));
+}
+
+.project-square:focus-visible {
+    outline: 2px solid var(--project-fg, var(--primary-accent));
+    outline-offset: -6px;
+}
+
+/* the canvas: every other square, the blank one too, goes clear so the
+   image shows through; their borders (the gridlines) stay */
+.project-board.is-showing .project-square:not(.is-active) {
+    background-color: transparent;
+    backdrop-filter: blur(0);
+    -webkit-backdrop-filter: blur(0);
+}
+
+.project-board.is-showing .project-square:not(.is-active) > * {
+    opacity: 0;
+}
+
+/* a filler square: frosted glass only, no link and no hover colours */
+.project-square--blank {
+    pointer-events: none;
+}
+
+.project-square__desc {
+    font-size: clamp(1.1rem, 1.8vw, 1.6rem);
+    font-weight: 400;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.project-square__name {
+    font-size: clamp(0.8rem, 1vw, 0.95rem);
+    font-weight: 400;
+    line-height: 1.4;
+    opacity: 0.8;
+}
+
+/* The last row: the grid's own border is the bottom line, full width even
+   when the row isn't full (the line over an empty slot is the bottom of the
+   square above it). "Last row" = the row's first square, if it is within the
+   last N, and everything after it. */
+.project-grid {
+    border-bottom: var(--column-rule);
+}
+
+.project-square:nth-child(4n+1):nth-last-child(-n+4),
+.project-square:nth-child(4n+1):nth-last-child(-n+4) ~ .project-square {
+    border-bottom: 0;
+}
+
+@media (max-width: 1024px) {
+    .project-grid { --cols: 3; }
+    .project-square:nth-child(4n) { border-right: var(--column-rule); }
+    .project-square:nth-child(3n) { border-right: 0; }
+    .project-square:nth-child(4n+1):nth-last-child(-n+4),
+    .project-square:nth-child(4n+1):nth-last-child(-n+4) ~ .project-square { border-bottom: var(--column-rule); }
+    .project-square:nth-child(3n+1):nth-last-child(-n+3),
+    .project-square:nth-child(3n+1):nth-last-child(-n+3) ~ .project-square { border-bottom: 0; }
+}
+
+@media (max-width: 768px) {
+    .project-grid { --cols: 2; }
+    .project-square:nth-child(3n) { border-right: var(--column-rule); }
+    .project-square:nth-child(2n) { border-right: 0; }
+    .project-square:nth-child(3n+1):nth-last-child(-n+3),
+    .project-square:nth-child(3n+1):nth-last-child(-n+3) ~ .project-square { border-bottom: var(--column-rule); }
+    .project-square:nth-child(2n+1):nth-last-child(-n+2),
+    .project-square:nth-child(2n+1):nth-last-child(-n+2) ~ .project-square { border-bottom: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-square,
+    .project-square > *,
+    .project-canvas img { transition: none; }
+}

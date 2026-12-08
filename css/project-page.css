@@ -1,7 +1,14 @@
-/* ===== PROJECT PAGES: documentary-style write-ups (lancaster.html, rainy-day.html) =====
-   Layout and type shared by every project page. Each page adds a class to
-   <body> (e.g. .lancaster) and a small stylesheet that sets the --doc-*
-   colours below to the set's own palette. */
+/* ===== PROJECT PAGES =====
+   Every project page is two halves: on the left a quiet panel with the
+   title, the external link(s) and a back arrow; on the right the article,
+   with no navigation. project.html renders a Markdown file from projects/
+   (see js/markdown-page.js) into it. The .split, .chips, .even and
+   .reveal styles below are for a hand-written HTML article, if one is
+   ever needed again. The left half is in the project's card colours
+   (css/project-colours.css), the right half the main page's light
+   text on its dark ground. A page can add a
+   class to <body> (e.g. .lancaster) and a small stylesheet for its band
+   picture and band colour (--doc-band). */
 
 .doc-page {
     /* defaults; each project's stylesheet overrides these */
@@ -14,27 +21,145 @@
     --doc-highlight: #ece2d0;    /* <em> in body text, text on the band */
     --doc-band: #222222;         /* fallback colour behind the band */
 
+    /* the text is the main page's text colour (--secondary-accent,
+       styles.css); the column lines follow it */
+    --column-rule: 1px solid color-mix(in srgb, var(--secondary-accent) 60%, transparent);
+
     --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, 'Times New Roman', serif;
     --mono: 'Consolas', 'Monaco', 'Lucida Console', monospace;
 
-    background: var(--doc-ink);
+    background: var(--primary-dark);
+    color: var(--secondary-accent);
+}
+
+/* ---------- the two halves ---------- */
+
+.project {
+    /* the space around each half: half again the main page's side
+       padding (--content-pad, styles.css) */
+    --half-pad: calc(var(--content-pad) * 1.5);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: 100vh;
+    min-height: 100svh;
+}
+
+/* the left half: stays put while the article scrolls */
+.project-side {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* clear of the back arrow at the top, and the same below so the
+       title sits in the middle */
+    padding: calc(var(--half-pad) + 48px + 24px) var(--half-pad);
+    /* the project's card colours (project-colours.css), else the main
+       page's */
+    --side-bg: var(--project-bg, var(--primary-dark));
+    --side-fg: var(--project-fg, var(--secondary-accent));
+    background: var(--side-bg);
+    color: var(--side-fg);
+}
+
+/* same square as the carousel's arrow buttons (carousel.css) */
+.project-back {
+    position: absolute;
+    top: var(--half-pad);
+    left: var(--half-pad);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    color: var(--side-fg);
+    border: 1px solid color-mix(in srgb, var(--side-fg) 35%, transparent);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.project-back:hover {
+    background: color-mix(in srgb, var(--side-fg) 12%, transparent);
+    border-color: var(--side-fg);
+}
+
+.project-back:focus-visible {
+    outline: 2px solid var(--side-fg);
+    outline-offset: 2px;
+}
+
+.project-title {
+    font-family: var(--mono);
+    font-size: clamp(2.4rem, 5vw, 5rem);
+    font-weight: 300;
+    line-height: 1.08;
+    color: var(--side-fg);
+    overflow-wrap: break-word;
+}
+
+/* the year, in the bottom corner under the title */
+.project-year {
+    position: absolute;
+    left: var(--half-pad);
+    bottom: var(--half-pad);
+    font-family: var(--mono);
+    font-size: 3rem;
+    line-height: 1;
+    letter-spacing: 1px;
+    color: var(--side-fg);
+}
+
+.project-year:empty {
+    display: none;
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+    list-style: none;
+}
+
+/* same look as the carousel's .carousel-card__link */
+.project-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    font-family: var(--mono);
+    font-weight: 700;
+    color: var(--side-fg);
+    text-decoration: none;
+    border: 1px solid var(--side-fg);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.project-links a:hover,
+.project-links a:focus-visible {
+    background: var(--side-fg);
+    color: var(--side-bg);
+    outline: none;
+}
+
+/* the right half: the article, the main page's light text on its dark
+   ground. These win over the --doc-* values a project's stylesheet sets
+   on <body>. */
+.project-main {
+    --doc-text: var(--secondary-accent);
+    --doc-muted: color-mix(in srgb, var(--secondary-accent) 62%, transparent);
+    --doc-rule: color-mix(in srgb, var(--secondary-accent) 22%, transparent);
+    --doc-surface: color-mix(in srgb, var(--secondary-accent) 6%, var(--primary-dark));
+    --doc-accent: var(--secondary-accent);
+    --doc-highlight: var(--secondary-accent);
+    container: article / inline-size;
+    background: var(--primary-dark);
     color: var(--doc-text);
 }
 
-/* the shared navbar turns solid once scrolled; match it to this page */
-.doc-page .navbar.scrolled {
-    background: var(--doc-ink);
-}
-
-/* ---------- the column ----------
-   Everything sits in the same column as the navbar (.nav-container:
-   1400px wide, 40px side padding, 20px at 768px, 15px at 480px), so
-   text and pictures line up with the name and the last nav link. */
-
 .doc {
-    max-width: 1400px;
-    margin-inline: auto;
-    padding: 150px 40px 120px;
+    padding: var(--half-pad) clamp(36px, 6vw, 96px) 180px;
 }
 
 /* ---------- type ---------- */
@@ -44,28 +169,30 @@
 .doc h1,
 .doc h2 {
     font-family: var(--mono);
-    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-size: clamp(1.7rem, 2.6vw, 2.4rem);
     font-weight: 300;
-    text-align: center;
-    color: var(--secondary-accent);
-    margin: 120px 0 60px;
+    line-height: 1.25;
+    color: var(--doc-text);
+    margin: 88px 0 28px;
 }
 
-.doc > h1:first-child {
+.doc > :first-child {
     margin-top: 0;
 }
 
 .doc h3,
 .doc h4,
-.doc h5 {
+.doc h5,
+.doc h6 {
     font-family: var(--mono);
-    color: var(--secondary-accent);
-    margin-bottom: 15px;
+    color: var(--doc-text);
+    margin: 48px 0 15px;
 }
 
 .doc h3 { font-size: 1.4em; }
 .doc h4 { font-size: 1.2em; }
 .doc h5 { font-size: 1em; }
+.doc h6 { font-size: 0.9em; color: var(--doc-muted); }
 
 .doc-standfirst {
     font-family: var(--mono);
@@ -93,7 +220,7 @@
 /* body text in the main page's font (body in styles.css) */
 .doc p {
     font-family: var(--mono);
-    font-size: 1.05rem;
+    font-size: 1.15rem;
     line-height: 1.8;
     margin-bottom: 1.3em;
 }
@@ -125,7 +252,7 @@
 
 .doc figcaption {
     font-family: var(--mono);
-    font-size: 0.88rem;
+    font-size: 0.95rem;
     line-height: 1.6;
     color: var(--doc-muted);
     margin-top: 14px;
@@ -207,8 +334,8 @@
     background-color: var(--doc-band);
     background-position: center;
     background-size: cover;
-    padding: 96px 40px;
-    margin: 120px 0 0;
+    padding: 80px 32px;
+    margin: 88px 0 0;
     text-align: center;
 }
 
@@ -216,7 +343,7 @@
     font-family: var(--mono);
     font-size: clamp(1.15rem, 2.4vw, 1.6rem);
     line-height: 1.5;
-    color: var(--doc-highlight);
+    color: var(--secondary-accent);
     max-width: 760px;
     margin: 0 auto;
 }
@@ -225,7 +352,7 @@
 
 .doc .credits {
     font-family: var(--mono);
-    font-size: 0.85rem;
+    font-size: 0.92rem;
     line-height: 1.6;
     color: var(--doc-muted);
     margin-top: 40px;
@@ -249,31 +376,196 @@
     margin: 0;
 }
 
-.doc .doc-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    margin-top: 40px;
+/* ---------- Markdown articles (project.html), styled like Obsidian ---------- */
+
+.md .md-status {
+    color: var(--doc-muted);
 }
 
-.doc .back {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 18px;
+.md a {
+    color: var(--doc-accent);
+    text-underline-offset: 3px;
+}
+
+.md a:hover {
+    color: var(--doc-muted);
+}
+
+.md strong {
+    color: var(--doc-text);
+}
+
+/* ==highlight== */
+.md mark {
+    background: color-mix(in srgb, var(--primary-accent) 30%, transparent);
+    color: inherit;
+    padding: 0 2px;
+}
+
+.md del {
+    color: var(--doc-muted);
+}
+
+.md ul,
+.md ol {
+    font-family: var(--mono);
+    font-size: 1.15rem;
+    line-height: 1.8;
+    margin: 0 0 1.3em;
+    padding-left: 1.6em;
+}
+
+.md li > ul,
+.md li > ol {
+    margin-bottom: 0;
+}
+
+.md li::marker {
+    color: var(--doc-muted);
+}
+
+/* - [ ] task lists */
+.md li:has(> input[type="checkbox"]) {
+    list-style: none;
+    margin-left: -1.4em;
+}
+
+.md li > input[type="checkbox"] {
+    accent-color: var(--primary-accent);
+    margin-right: 0.5em;
+}
+
+/* a done task fades; the items under it keep their own state */
+.md li:has(> input:checked) {
+    color: var(--doc-muted);
+}
+
+.md li:has(> input:checked) > ul,
+.md li:has(> input:checked) > ol {
+    color: var(--doc-text);
+}
+
+.md blockquote {
+    margin: 0 0 1.3em;
+    padding-left: 20px;
+    border-left: 2px solid var(--doc-rule);
+    color: var(--doc-muted);
+}
+
+.md hr {
+    border: 0;
+    border-top: 1px solid var(--doc-rule);
+    margin: 56px 0;
+}
+
+.md code {
+    font-family: var(--mono);
+    font-size: 0.9em;
+    background: var(--doc-surface);
+    padding: 2px 6px;
+}
+
+.md pre {
+    margin: 0 0 1.3em;
+    padding: 18px 20px;
+    background: var(--doc-surface);
+    overflow-x: auto;
+    line-height: 1.6;
+}
+
+.md pre code {
+    padding: 0;
+    background: none;
+}
+
+.md .md-table {
+    margin: 0 0 1.3em;
+    overflow-x: auto;
+}
+
+.md table {
+    border-collapse: collapse;
+    font-family: var(--mono);
+    font-size: 1.05rem;
+}
+
+.md th,
+.md td {
+    padding: 8px 14px;
+    border: 1px solid var(--doc-rule);
+    text-align: left;
+}
+
+.md th {
+    color: var(--doc-text);
+}
+
+.md img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 32px 0;
+    background: var(--doc-surface);
+}
+
+/* pictures in a figure take the figure's spacing */
+.md figure img {
+    margin: 0;
+}
+
+/* pictures of different shapes in a row are cropped to the tallest */
+.md .row {
+    align-items: stretch;
+}
+
+.md .row img {
+    height: 100%;
+    object-fit: cover;
+}
+
+/* > [!pull] is set large between rules, not as a quote */
+.md blockquote.pull {
+    padding-left: 0;
+    border-left: 0;
+}
+
+/* #tags */
+.md .tag {
+    display: inline-block;
+    padding: 0 8px;
+    font-size: 0.9em;
+    color: var(--doc-accent);
+    background: color-mix(in srgb, var(--doc-accent) 14%, transparent);
+    border-radius: 999px;
+    text-decoration: none;
+}
+
+/* > [!note] callouts; js/markdown-page.js sets --callout per type */
+.md .callout {
+    --callout: 138, 160, 255;
+    margin: 0 0 1.3em;
+    padding: 14px 20px;
+    background: rgba(var(--callout), 0.1);
+    border-left: 3px solid rgb(var(--callout));
+}
+
+.md .callout-title {
+    display: block;
     font-family: var(--mono);
     font-weight: 700;
-    /* same colours as the carousel's .carousel-card__link */
-    color: var(--secondary-accent);
-    text-decoration: none;
-    border: 1px solid var(--secondary-accent);
-    transition: background-color 0.2s ease, color 0.2s ease;
+    color: color-mix(in srgb, rgb(var(--callout)) 75%, var(--secondary-accent));
 }
 
-.doc .back:hover,
-.doc .back:focus-visible {
-    background: var(--secondary-accent);
-    color: var(--primary-dark);
+.md summary.callout-title {
+    cursor: pointer;
+}
+
+.md .callout-content {
+    margin-top: 10px;
+}
+
+.md .callout-content > :last-child {
+    margin-bottom: 0;
 }
 
 /* ---------- reveal on scroll ----------
@@ -299,21 +591,26 @@
     }
 }
 
-/* ---------- small screens ---------- */
+/* ---------- narrow article column ----------
+   The article is half the screen, so its layouts follow its own width
+   rather than the screen's. */
 
-@media (max-width: 768px) {
-    .doc {
-        padding: 110px 20px 80px;
+/* a figure beside a paragraph needs room for both */
+@container article (max-width: 900px) {
+    .doc .split {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        margin: 40px 0;
     }
 
-    .doc h2 {
-        margin-top: 88px;
+    .doc .split.text-first {
+        grid-template-columns: minmax(0, 1fr) 180px;
+        gap: 32px;
+        margin: 0 0 1.3em;
     }
+}
 
-    .doc p {
-        font-size: 1rem;
-    }
-
+@container article (max-width: 560px) {
     .doc figure,
     .doc figure.set {
         margin: 40px 0;
@@ -333,12 +630,6 @@
         --cols: 2;
     }
 
-    .doc .split {
-        grid-template-columns: 1fr;
-        gap: 28px;
-        margin: 40px 0;
-    }
-
     .doc .split.text-first {
         grid-template-columns: 1fr;
     }
@@ -352,8 +643,30 @@
     }
 }
 
-@media (max-width: 480px) {
+/* ---------- small screens: the halves stack ---------- */
+
+@media (max-width: 900px) {
+    .project {
+        grid-template-columns: 1fr;
+    }
+
+    .project-side {
+        position: relative;
+        height: auto;
+        min-height: 55vh;
+        min-height: 55svh;
+        padding-block: calc(var(--half-pad) + 48px + 24px);
+    }
+
     .doc {
-        padding-inline: 15px;
+        padding: 72px var(--half-pad) 120px;
+    }
+}
+
+@media (max-width: 768px) {
+    .doc p,
+    .md ul,
+    .md ol {
+        font-size: 1.1rem;
     }
 }

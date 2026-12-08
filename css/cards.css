@@ -1,6 +1,6 @@
 /* ===== CARDS ===== */
 .card {
-    background: rgb(51, 55, 49);
+    background: var(--card-bg);
     padding: 40px;
     border-radius: 32px 12px 32px 12px;
     border: 0px solid rgb(21, 21, 21);
@@ -78,48 +78,4 @@
 .grid a .card.project:hover {
     transform: translateY(-10px) !important; /* specifically only the transform property breaks unless !important is specified */
     background-color: var(--secondary-dark);/* color-mix(in srgb, var(--secondary-accent) 10%, transparent); */
-}
-
-
-/* === Certification Cards === */
-.cert {
-    background-color: var(--secondary-accent);
-    border-radius: 12px;
-}
-
-.cert h3 {
-    color: #151515;
-}
-
-.cert p {
-    color: var(--primary-dark);
-}
-
-/*ISC2*/
-.ISC2 {
-    border-left: 8px solid rgb(52, 110, 74);
-}
-.ISC2 h4{
-    color: rgb(52, 110, 74);
-}
-/*comptia*/
-.comptia {
-    border-left: 8px solid rgb(200, 16, 46);
-}
-.comptia h4{
-    color: rgb(200, 16, 46);
-}
-/*thm*/
-.thm {
-    border-left: 8px solid var(--primary-accent);
-}
-.thm h4{
-    color: var(--primary-accent);
-}
-/*tcm*/
-.tcm {
-    border-left: 8px solid #B64782;
-}
-.tcm h4{
-    color: #B64782;
 }

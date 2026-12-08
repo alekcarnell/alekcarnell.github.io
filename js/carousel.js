@@ -1,10 +1,10 @@
-/* Projects carousel: one list of cards, two layouts.
+/* Achievements carousel: one list of cards, two layouts.
 
    Wide screens get the "squeeze" strip from Stripe's "What's happening"
    section. It's a row of image columns: the first is the active project and
    the ones after it get narrower, down to thin slivers. Each column is a
-   window onto a full-size picture, so narrowing a column crops the picture
-   rather than shrinking it. Going forward, the active column squeezes down to
+   window onto a full-size picture centred in it, so narrowing a column crops
+   the picture rather than shrinking it. Going forward, the active column squeezes down to
    a sliver and slides off the left edge while the next one widens into its
    place. Hovering a column widens it a little; clicking one jumps to it. The
    text under the strip is the cards themselves, stacked in one spot with only
@@ -51,9 +51,10 @@
         setDisabled(prevBtn, count < 2 || (!loops && index === 0));
         setDisabled(nextBtn, count < 2 || (!loops && index === count - 1));
 
+        const title = items[index].querySelector('h3');
+
         if (status && ready) {
-            const title = items[index].querySelector('h3');
-            status.textContent = `Project ${index + 1} of ${count}` +
+            status.textContent = `${index + 1} of ${count}` +
                 (title ? `: ${title.textContent.trim()}` : '');
         }
 
@@ -133,8 +134,9 @@
     // Layout values, tuned to match Stripe's strip.
     const SLIVER = 8;              // width of the thin trailing columns
     const SLIVER_HOVER = 3;        // extra width for a hovered sliver
-    const GAP = 16;                // gap before each of the four main columns
-    const SLIVER_GAP = 8;          // gap before each sliver
+    // the columns are flush; each draws only its left border (carousel.css)
+    const GAP = 0;                 // gap before each of the four main columns
+    const SLIVER_GAP = 0;          // gap before each sliver
     const STEP = SLIVER + GAP;     // how far the row shifts per slide
     const DURATION = 1000;         // ms
     // How the width left over after column 0's 16:9 base is shared between
@@ -166,7 +168,7 @@
             visible: 4 + slivers,
             room: Math.max(0, width - imageW - 3 * GAP - slivers * (SLIVER + SLIVER_GAP))
         };
-        cols.forEach(col => { col.el.style.width = `${imageW}px`; });
+        strip.style.setProperty('--image-w', `${imageW}px`); // the pictures (carousel.css)
     }
 
     function widthFor(n) {
@@ -184,7 +186,6 @@
     function makeColumn(item, w, gap) {
         const el = document.createElement('div');
         el.className = 'carousel__col';
-        el.style.width = `${geo.imageW}px`;
         const source = items[item].querySelector('img');
         if (source) {
             const img = document.createElement('img');
@@ -201,17 +202,17 @@
         cols.forEach((col, i) => col.el.toggleAttribute('data-active', i === -first));
     }
 
-    // Each column element is as wide as the full picture; it's positioned so
-    // the picture is centred on the column and clipped down to the column.
+    // Each column element is exactly the visible column, the full picture
+    // centred in it and cropped by it. (Not a full-size element clipped down:
+    // its frosted glass would then blur what lies around the column too.)
     function render() {
         let x = offset;
         cols.forEach((col, i) => {
             if (i > 0) x += col.gap;
             col.x = x;
-            const inset = Math.max(0, (geo.imageW - col.w) / 2);
-            const left = x + col.w / 2 - geo.imageW / 2;
-            col.el.style.transform = `translate3d(${left.toFixed(2)}px, 0, 0)`;
-            col.el.style.clipPath = `inset(0 ${inset.toFixed(2)}px)`;
+            col.el.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
+            col.el.style.width = `${col.w.toFixed(2)}px`;
+            col.el.toggleAttribute('data-edge', x < 0.5); // its left line would double the one beside the strip
             x += col.w;
         });
     }
