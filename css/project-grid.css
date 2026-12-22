@@ -74,7 +74,7 @@
     border-bottom: var(--column-rule);
     color: var(--secondary-accent);
     text-decoration: none;
-    background-color: color-mix(in srgb, var(--secondary-dark) 50%, transparent);
+    background-color: var(--panel-bg);
     backdrop-filter: blur(25px);
     -webkit-backdrop-filter: blur(25px);
     transition: background-color 0.25s ease, color 0.25s ease,

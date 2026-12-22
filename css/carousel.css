@@ -198,7 +198,7 @@
     overflow: hidden;
     aspect-ratio: 16 / 9;
     border-inline: var(--column-rule); /* the stage's rules are the top and bottom */
-    background-color: color-mix(in srgb, var(--secondary-dark) 50%, transparent);
+    background-color: var(--panel-bg);
     backdrop-filter: blur(25px);
     -webkit-backdrop-filter: blur(25px);
     pointer-events: none;
@@ -260,7 +260,7 @@
     color: var(--secondary-accent);
     font-weight: 700;
     text-decoration: none;
-    border: 1px solid var(--secondary-accent);
+    border: 1px solid var(--border-colour);
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -317,7 +317,7 @@
     height: 100%;
     overflow: hidden;
     /* the same frosted glass as .carousel-card__media */
-    background-color: color-mix(in srgb, var(--secondary-dark) 50%, transparent);
+    background-color: var(--panel-bg);
     backdrop-filter: blur(25px);
     -webkit-backdrop-filter: blur(25px);
     will-change: transform, width;

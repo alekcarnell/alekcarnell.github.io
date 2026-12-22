@@ -22,13 +22,13 @@
     --doc-band: #222222;         /* fallback colour behind the band */
 
     /* the text is the main page's text colour (--secondary-accent,
-       styles.css); the column lines follow it */
-    --column-rule: 1px solid color-mix(in srgb, var(--secondary-accent) 60%, transparent);
+       styles.css); the column lines are --border-colour */
+    --column-rule: 1px solid var(--border-colour);
 
     --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, 'Times New Roman', serif;
     --mono: 'Consolas', 'Monaco', 'Lucida Console', monospace;
 
-    background: var(--primary-dark);
+    background: var(--doc-ink);
     color: var(--secondary-accent);
 }
 
@@ -58,7 +58,7 @@
     padding: calc(var(--half-pad) + 48px + 24px) var(--half-pad);
     /* the project's card colours (project-colours.css), else the main
        page's */
-    --side-bg: var(--project-bg, var(--primary-dark));
+    --side-bg: var(--project-bg, var(--doc-ink));
     --side-fg: var(--project-fg, var(--secondary-accent));
     background: var(--side-bg);
     color: var(--side-fg);
@@ -150,11 +150,11 @@
     --doc-text: var(--secondary-accent);
     --doc-muted: color-mix(in srgb, var(--secondary-accent) 62%, transparent);
     --doc-rule: color-mix(in srgb, var(--secondary-accent) 22%, transparent);
-    --doc-surface: color-mix(in srgb, var(--secondary-accent) 6%, var(--primary-dark));
+    --doc-surface: color-mix(in srgb, var(--secondary-accent) 6%, var(--doc-ink));
     --doc-accent: var(--secondary-accent);
     --doc-highlight: var(--secondary-accent);
     container: article / inline-size;
-    background: var(--primary-dark);
+    background: var(--doc-ink);
     color: var(--doc-text);
 }
 

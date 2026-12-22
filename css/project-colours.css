@@ -10,6 +10,7 @@
    --project-bg is the background, --project-fg the text on it. */
 
 [data-project="aventurine"]             { --project-bg: #1f6f5c; --project-fg: #eafff6; }
+[data-project="metro-player-hd"]        { --project-bg: #d80073; --project-fg: #ffffff; }
 [data-project="ctf-writeups"]           { --project-bg: #0d0d0d; --project-fg: #39ff6a; }
 [data-project="rainy-day"]              { --project-bg: #5b6770; --project-fg: #f2f2ee; }
 [data-project="tea-brochure"]           { --project-bg: #c9d8a8; --project-fg: #2c3a1a; }

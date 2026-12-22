@@ -58,7 +58,7 @@
 /* stand-in until there's a picture */
 .media__cover--empty {
     background: none;
-    border: 1px dashed color-mix(in srgb, var(--secondary-accent) 35%, transparent);
+    border: 1px dashed var(--border-colour);
 }
 
 .media__title {

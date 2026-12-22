@@ -3,12 +3,11 @@
     --primary-dark: rgb(22, 16, 11);
     --secondary-dark: rgb(36, 36, 36);
     --primary-accent: rgb(218, 167, 83);
-    --secondary-accent: rgb(238, 223, 213); /* text: dark ink that reads on the photo */
     --card-bg: rgb(54, 44, 33);
     --paper: #EFE4CC; /* warm tan, the cert cards' paper (images/certs) */
 
     /* the column lines: content column edges (navigation.css), hero photo */
-    --column-rule: 1px solid color-mix(in srgb, var(--secondary-accent) 60%, transparent);
+    --column-rule: 1px solid var(--border-colour);
     /* where those lines sit: the nav's 1400px column, never closer to the
        screen edge than the gutter. The % resolves against the full-width
        element that uses it (the viewport, or the hero). */
@@ -60,12 +59,12 @@ body::after {
 }
 
 .photo-page::after {
-    background-image: url("../images/background/clay-banks-1920.jpg");
+    background-image: var(--bg-photo);
 }
 
 @media (max-width: 600px) {
     .photo-page::after {
-        background-image: url("../images/background/clay-banks-800.jpg");
+        background-image: var(--bg-photo-small);
     }
 }
 
@@ -253,7 +252,7 @@ p.subtitle {
   /* One timing for the button background and the icon colour, so they change together. */
   --icon-transition: 0.2s ease;
   position: relative;
-  background: var(--paper);
+  background: var(--secondary-accent);
   width: 100%;
   aspect-ratio: 1;
   font-size: 18px;
@@ -325,7 +324,7 @@ p.subtitle {
 }
 
 .content-section:nth-child(even) {
-    background-color: color-mix(in srgb, var(--secondary-dark) 50%, transparent);
+    background-color: var(--panel-bg);
     backdrop-filter: blur(25px);
 }
 

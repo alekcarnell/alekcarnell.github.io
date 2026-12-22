@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="organic">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/styles.css" type="text/css"/>
+    <link rel="stylesheet" href="css/themes.css" type="text/css"/>
     <link rel="stylesheet" href="css/navigation.css" type="text/css"/>
     <link rel="stylesheet" href="css/cards.css" type="text/css"/>
     <link rel="stylesheet" href="css/responsive.css" type="text/css"/>
@@ -19,7 +20,7 @@
 <body class="photo-page">
     <!-- the profile photo's tone (.profile in styles.css): its blacks, mid
          greys and whites become a cool, creamy sepia: a near-black, a greige and
-         --secondary-accent (the text colour), from styles.css -->
+         --secondary-accent (the text colour), from themes.css -->
     <svg width="0" height="0" aria-hidden="true" style="position:absolute">
         <filter id="photo-tone" color-interpolation-filters="sRGB">
             <feColorMatrix type="saturate" values="0"/>
@@ -55,7 +56,7 @@
     <section class="hero" id="Home">
         <div class="hero-content">
             <div class="hero-band">
-                <p class="hero-intro">Internet addict and ambassador of the early 2000's alternative. I spent the last 10 years working in Financial Technology. Outside of work, I enjoy health & fitness, philosophy, finance, and fantasy.</p>
+                <p class="hero-intro">Internet addict and nostalgist. I spent the last 10 years working in Financial Technology. Outside of work, I enjoy health & fitness, philosophy, finance, and fantasy.</p>
                 <img class="profile" src="images/grayscale-250.jpg" alt="Alek Carnell"/>
             </div>
             <p class="subtitle">Computerphile & Eclectic</p>
@@ -126,6 +127,10 @@
                     <p class="project-square__desc">Privacy-First Personal Finance Suite</p>
                     <h3 class="project-square__name">Aventurine</h3>
                 </a>
+                <a class="project-square" href="project.html?p=metro-player-hd" data-image="images/metro-background.jpg" data-project="metro-player-hd">
+                    <p class="project-square__desc">Modern Zune tribute apps for desktop and mobile</p>
+                    <h3 class="project-square__name">Metro Player HD</h3>
+                </a>
                 <a class="project-square" href="project.html?p=ctf-writeups" data-image="images/project-3.jpg" data-project="ctf-writeups">
                     <p class="project-square__desc">{CTF} Write-Up Journal</p>
                     <h3 class="project-square__name">CTF Write-Ups</h3>
@@ -135,8 +140,8 @@
                     <h3 class="project-square__name">GMK Rainy Day</h3>
                 </a>
                 <a class="project-square" href="project.html?p=tea-brochure" data-image="images/tea-brochure.png" data-project="tea-brochure">
-                    <p class="project-square__desc">The world of camellia sinensis.</p>
-                    <h3 class="project-square__name">Tea Brochure</h3>
+                    <p class="project-square__desc">The world of camellia sinensis</p>
+                    <h3 class="project-square__name">Tea Business</h3>
                 </a>
                 <a class="project-square" href="project.html?p=stock-market-dashboard" data-image="images/stonks.webp" data-project="stock-market-dashboard">
                     <p class="project-square__desc">A stock analyzer before the age of AI</p>
@@ -150,7 +155,6 @@
                     <p class="project-square__desc">Adversarial LLM testing for non-technical users</p>
                     <h3 class="project-square__name">LLM Testing Guide</h3>
                 </a>
-                <div class="project-square project-square--blank" aria-hidden="true"></div>
             </div>
         </div>
     </section>

@@ -1,0 +1,31 @@
+/* ===== THEMES =====
+   Each theme is one set of the page's swappable settings. To switch, set
+   data-theme on <html> in index.html and project.html to the theme's name.
+
+   --secondary-accent  text and UI (nav links, socials flight, highlights)
+   --border-colour     borders and column rules
+   --panel-bg          nav bar, project panels and other frosted panels
+   --bg-photo          the background photo (index.html, wide screens)
+   --bg-photo-small    the background photo (screens up to 600px)
+
+   The photo paths are relative to this file. */
+
+/* Industrial: the cell tower at dusk, pure white text, white rules at 50%,
+   neutral grey panels at 25% */
+[data-theme="industrial"] {
+    --secondary-accent: rgb(255, 255, 255);
+    --border-colour: color-mix(in srgb, var(--secondary-accent) 50%, transparent);
+    --panel-bg: color-mix(in srgb, rgb(36, 36, 36) 25%, transparent);
+    --bg-photo: url("../images/background/celltower-1920.jpg");
+    --bg-photo-small: url("../images/background/celltower-800.jpg");
+}
+
+/* Organic: the site's original look. Clay Banks photo, warm cream text,
+   cream rules at 60%, neutral grey panels at 50% */
+[data-theme="organic"] {
+    --secondary-accent: rgb(238, 223, 213);
+    --border-colour: color-mix(in srgb, var(--secondary-accent) 60%, transparent);
+    --panel-bg: color-mix(in srgb, rgb(36, 36, 36) 50%, transparent);
+    --bg-photo: url("../images/background/clay-banks-1920.jpg");
+    --bg-photo-small: url("../images/background/clay-banks-800.jpg");
+}
