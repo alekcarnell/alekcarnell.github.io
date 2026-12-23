@@ -398,8 +398,8 @@ p.subtitle {
     margin-inline: auto; /* keeps the 1400px column centred side to side */
 }
 
-/* Currently: straight over the background photo too */
-#Currently {
+/* Interests: straight over the background photo too */
+#Interests {
     background: none;
     backdrop-filter: none;
 }

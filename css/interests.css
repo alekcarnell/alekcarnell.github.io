@@ -1,93 +1,54 @@
-/* ===== CURRENTLY: reading / listening to / watching =====
-   Three columns, each as wide as its picture frame, spread across the full
-   width: the first frame starts at the left edge of the content, the last
-   ends at the right edge. Frames are all the same 2:3 size, so the titles
-   and descriptions start on one line. */
+/* ===== INTERESTS: mosaic of covers and portraits =====
+   Square pictures take 2x2 cells and tall ones 2x3, with a few scaled up, so
+   the tiles fill the grid with no holes. Each tile's place is set inline in
+   index.html as row / column / row span / column span: --wide for the
+   12-column layout, --narrow for the 6-column one. Adding or removing a
+   picture means working out both layouts again.
 
-.media {
+   Bordered like the projects grid (project-grid.css): it spans the fixed
+   column lines (navigation.css body::before), which are its outer edges, and
+   the lines between the tiles use the same --column-rule. */
+
+/* stack the heading and the mosaic */
+#Interests {
+    flex-direction: column;
+}
+
+#Interests .section-container {
+    margin-inline: auto; /* keeps the 1400px column centred side to side */
+}
+
+.mosaic {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 300px));
-    justify-content: space-between;
-    column-gap: 48px;
-    align-items: start;
+    grid-template: repeat(12, minmax(0, 1fr)) / repeat(12, minmax(0, 1fr));
+    aspect-ratio: 1;
+    list-style: none;
+    margin-inline: var(--column-inset); /* % of the section = the viewport */
+    border-top: var(--column-rule);
+    /* trim the last column's own right border: the column line is there */
+    clip-path: inset(0 1px 0 0);
 }
 
-.media__kind {
-    font-size: 1.4em;
-    font-weight: 400;
-    color: var(--secondary-accent);
-    margin-bottom: 20px;
+.mosaic__tile {
+    grid-area: var(--wide);
+    border-right: var(--column-rule);
+    border-bottom: var(--column-rule);
 }
 
-/* Every picture gets the same 2:3 frame: a blurred, zoomed copy of the
-   picture fills it (--cover, set by the script in index.html), and the
-   picture itself sits centred on top with a drop shadow. Covers of any
-   shape or size end up looking uniform. */
-.media__cover {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%; /* the column is sized to the frame */
-    aspect-ratio: 2 / 3;
-    overflow: hidden;
-    isolation: isolate;
-    background: var(--secondary-dark);
-    margin-bottom: 24px;
-}
-
-.media__cover::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--cover, none) center / cover no-repeat;
-    filter: blur(18px) brightness(0.7);
-    transform: scale(1.25); /* hide the blur's soft edges */
-}
-
-.media__cover img {
+.mosaic__tile img {
     display: block;
-    width: auto;
-    height: auto;
-    max-width: 78%;
-    max-height: 78%;
-    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.6);
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
-/* stand-in until there's a picture */
-.media__cover--empty {
-    background: none;
-    border: 1px dashed var(--border-colour);
-}
-
-.media__title {
-    font-size: 1.2em;
-    color: var(--secondary-accent);
-    margin-bottom: 4px;
-}
-
-.media__creator {
-    color: color-mix(in srgb, var(--secondary-accent) 65%, transparent);
-    margin-bottom: 16px;
-}
-
-.media__desc {
-    line-height: 1.7;
-}
-
-.media__desc:empty {
-    display: none;
-}
-
-/* tablets: three columns get too narrow, so stack them */
 @media (max-width: 768px) {
-    .media {
-        grid-template-columns: 1fr;
-        gap: 56px;
+    .mosaic {
+        grid-template: repeat(17, minmax(0, 1fr)) / repeat(6, minmax(0, 1fr));
+        aspect-ratio: 6 / 17;
     }
 
-    .media__cover {
-        max-width: 260px;
+    .mosaic__tile {
+        grid-area: var(--narrow);
     }
 }
