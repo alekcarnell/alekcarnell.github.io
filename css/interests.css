@@ -1,9 +1,9 @@
 /* ===== INTERESTS: mosaic of covers and portraits =====
-   Square pictures take 2x2 cells and tall ones 2x3, with a few scaled up, so
-   the tiles fill the grid with no holes. Each tile's place is set inline in
-   index.html as row / column / row span / column span: --wide for the
-   12-column layout, --narrow for the 6-column one. Adding or removing a
-   picture means working out both layouts again.
+   Square pictures take 2x2 cells, tall ones 2x3 and wide ones 3x2, with a few
+   scaled up, so the tiles fill the grid with no holes. Each tile's place
+   is set inline in index.html as row / column / row span / column span:
+   --wide for the 12-column layout, --narrow for the 6-column one. Adding or
+   removing a picture means working out both layouts again.
 
    Bordered like the projects grid (project-grid.css): it spans the fixed
    column lines (navigation.css body::before), which are its outer edges, and
@@ -20,8 +20,8 @@
 
 .mosaic {
     display: grid;
-    grid-template: repeat(12, minmax(0, 1fr)) / repeat(12, minmax(0, 1fr));
-    aspect-ratio: 1;
+    grid-template: repeat(19, minmax(0, 1fr)) / repeat(12, minmax(0, 1fr));
+    aspect-ratio: 12 / 19;
     list-style: none;
     margin-inline: var(--column-inset); /* % of the section = the viewport */
     border-top: var(--column-rule);
@@ -44,8 +44,8 @@
 
 @media (max-width: 768px) {
     .mosaic {
-        grid-template: repeat(17, minmax(0, 1fr)) / repeat(6, minmax(0, 1fr));
-        aspect-ratio: 6 / 17;
+        grid-template: repeat(29, minmax(0, 1fr)) / repeat(6, minmax(0, 1fr));
+        aspect-ratio: 6 / 29;
     }
 
     .mosaic__tile {
